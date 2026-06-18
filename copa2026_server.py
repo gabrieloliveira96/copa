@@ -361,6 +361,12 @@ if __name__ == "__main__":
     else:
         print(f"🤖 Análise via Claude CLI: {CLAUDE_BIN} (modelo: {CLAUDE_MODEL})")
 
+    # Diagnóstico de autenticação (mascarado — nunca imprime o valor real).
+    _oat = os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "")
+    _key = os.environ.get("ANTHROPIC_API_KEY", "")
+    print(f"🔑 CLAUDE_CODE_OAUTH_TOKEN: {'presente (len=' + str(len(_oat)) + ')' if _oat else 'AUSENTE'}")
+    print(f"🔑 ANTHROPIC_API_KEY: {'PRESENTE (len=' + str(len(_key)) + ') — vai ter prioridade!' if _key else 'ausente (ok)'}")
+
     t = threading.Thread(target=sync_loop, daemon=True)
     t.start()
 
