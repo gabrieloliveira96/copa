@@ -1,0 +1,7 @@
+.git
+.env
+data/
+repo_worldcup/
+repo_internationals/
+__pycache__/
+*.log

@@ -4,14 +4,14 @@ Servidor Copa 2026 — com análise histórica e proxy para API Anthropic
 """
 
 import http.server, socketserver, subprocess, threading
-import time, os, json, shutil, re
+import time, os, json, shutil, re, tempfile
 from datetime import datetime
 from collections import defaultdict
 from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
 import urllib.parse
 
-PORT      = 8080
+PORT      = int(os.environ.get("PORT", 8080))   # Railway/Render injetam a porta via env.
 BASE_DIR  = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR  = os.path.join(BASE_DIR, "data")
 INTERVAL  = 30 * 60
@@ -310,7 +310,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     text=True,
                     encoding="utf-8",
                     timeout=CLAUDE_TIMEOUT,
-                    cwd=os.environ.get("TEMP", BASE_DIR),
+                    cwd=tempfile.gettempdir(),
                 )
             except subprocess.TimeoutExpired:
                 log("❌ Claude CLI: timeout")
